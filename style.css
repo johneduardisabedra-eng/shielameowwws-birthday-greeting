@@ -364,7 +364,7 @@ body {
 .right .balloon_two{
     position: absolute;
     top: 250px;
-    right: 100px;
+    right: 10px;
     z-index: -1;
     transform: rotate(10deg);
     animation: balloon2 2s infinite linear;
