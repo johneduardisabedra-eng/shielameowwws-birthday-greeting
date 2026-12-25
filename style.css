@@ -331,22 +331,32 @@ body {
         transform: scale(1.2);
     }
 }
-.right .balloon_one{
+.right .balloon_one {
     position: absolute;
     top: -70px;
     left: -70px;
     animation: balloon1 2s infinite linear;
 }
-@keyframes balloon1{
-    0%, 50%,100%{
+
+.right .balloon_one img {
+    width: 500px !important;
+    height: auto;
+    max-width: none;
+    display: block;
+}
+
+@keyframes balloon1 {
+    0%, 50%, 100% {
         transform-origin: bottom right;
         transform: rotate(0deg);
     }
-    25%{
+
+    25% {
         transform-origin: bottom right;
         transform: rotate(3deg);
     }
-    75%{
+
+    75% {
         transform-origin: bottom right;
         transform: rotate(-3deg);
     }
