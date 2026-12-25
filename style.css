@@ -363,7 +363,7 @@ body {
 }
 .right .balloon_two{
     position: absolute;
-    top: 130px;
+    top: 170px;
     right: 10px;
     z-index: -1;
     transform: rotate(10deg);
