@@ -339,7 +339,7 @@ body {
 }
 
 .right .balloon_one img {
-    width: 500px !important;
+    width: 200px !important;
     height: auto;
     max-width: none;
     display: block;
