@@ -502,7 +502,7 @@ body {
 .smiley__icon3 {
     position: absolute;
     bottom: 575px;
-    left: 300px;
+    left: 500px;
     transform: scale(0);
     animation: scaleCricle 3s 15s forwards ease-in-out;
 }
