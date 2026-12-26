@@ -320,11 +320,13 @@ close.addEventListener("click", function () {
 });
     </script>
 <script>
-const birthday = new Date("2027-01-13T00:00:00+08:00").getTime();
+
+const birthday = new Date();
+birthday.setHours(16, 35, 0, 0);
 
 function updateCountdown() {
     const now = new Date().getTime();
-    const distance = birthday - now;
+    const distance = birthday.getTime() - now;
 
     if (distance <= 0) {
         document.getElementById("countdown-screen").style.display = "none";
@@ -347,6 +349,10 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
 </script>
 </body>
 </html>
+
+
+
