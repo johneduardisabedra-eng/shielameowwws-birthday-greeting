@@ -45,7 +45,14 @@
     </div>
 
     <h2>Come back on January 13, 2027 🤪</h2>
+
+<div id="wrongMusicText" style="display: none;">
+    <p>WRONG MUSIC PALA  SURIIII PO HAHAHA</p>
+    <div class="sorry-cat">🐱</div>
 </div>
+
+</div>
+
 
 
 
@@ -544,6 +551,9 @@ const birthday = new Date("January 13, 2027 00:00:00").getTime();
              if (countdownMusic.paused) {
 
                  await countdownMusic.play();
+
+document.getElementById("wrongMusicText").style.display = "block";
+
 
                  musicToggle.textContent = "⏸ Pause Birthday Music";
 
