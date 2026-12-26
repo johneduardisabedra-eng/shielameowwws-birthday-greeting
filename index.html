@@ -422,29 +422,7 @@ setInterval(updateCountdown, 1000);
 
 
 </script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const countdownMusic = document.getElementById("countdownMusic");
-    const musicToggle = document.getElementById("musicToggle");
 
-    countdownMusic.volume = 0.35;
-
-    musicToggle.addEventListener("click", function () {
-        if (countdownMusic.paused) {
-            countdownMusic.play()
-                .then(() => {
-                    musicToggle.innerText = "⏸ Pause Birthday Music";
-                })
-                .catch(error => {
-                    console.log("Music playback error:", error);
-                });
-        } else {
-            countdownMusic.pause();
-            musicToggle.innerText = "🎵 Play Birthday Music";
-        }
-    });
-});
-</script>
 </body>
 </html>
 
