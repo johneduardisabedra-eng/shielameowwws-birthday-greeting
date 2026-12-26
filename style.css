@@ -1116,3 +1116,63 @@ body {
     background: #ff9acb;
     border-radius: 10px;
 }
+
+
+
+
+/* BIRTHDAY COUNTDOWN SCREEN */
+
+#countdown-screen {
+    min-height: 100vh;
+    box-sizing: border-box;
+    background-color: #ffe9e9;
+    background-image:
+        linear-gradient(#ffffff 2px, transparent 2px),
+        linear-gradient(90deg, #ffffff 2px, transparent 2px);
+    background-size: 30px 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+#countdown-screen h1 {
+    color: #ff7188;
+    font-size: 25px;
+}
+
+#timer {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#timer div {
+    background: #ff7188;
+    color: white;
+    border: 3px solid #333;
+    border-radius: 15px;
+    padding: 12px;
+    min-width: 55px;
+}
+
+#timer span {
+    display: block;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#timer small {
+    font-size: 12px;
+}
+
+#countdown-screen p {
+    font-weight: bold;
+}
