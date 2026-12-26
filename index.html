@@ -21,8 +21,8 @@
 
 <body>
 <div id="countdown-screen">
-    <h1>🎀 A Little Surprise for Sheila 🎀</h1>
-    <p>Something special is waiting for you!</p>
+    <h1>🎀 A Little Surprise for Sheilameoww🎀</h1>
+    <p>Something special is waiting for you! WHAHAHHAHA</p>
 
     <div id="timer">
         <div><span id="days">00</span><small>Days</small></div>
@@ -31,7 +31,7 @@
         <div><span id="seconds">00</span><small>Seconds</small></div>
     </div>
 
-    <p>Come back on January 13, 2027 💗</p>
+    <p>Come back on January 13, 2027 🤪</p>
 </div>
 
 
@@ -321,12 +321,12 @@ close.addEventListener("click", function () {
     </script>
 <script>
 
-const birthday = new Date();
-birthday.setHours(16, 35, 0, 0);
+
+const birthday = new Date("2027-01-13T00:00:00+08:00").getTime();
 
 function updateCountdown() {
     const now = new Date().getTime();
-    const distance = birthday.getTime() - now;
+    const distance = birthday - now;
 
     if (distance <= 0) {
         document.getElementById("countdown-screen").style.display = "none";
@@ -349,6 +349,7 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
 
 </script>
 </body>
