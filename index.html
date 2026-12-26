@@ -32,13 +32,11 @@
 
 <!-- COUNTDOWN BACKGROUND MUSIC -->
 <div class="countdown-music">
-    <audio id="countdownMusic" loop>
-        <source src="birthday.mp3" type="audio/mpeg">
-    </audio>
+   <audio id="bgMusic" loop>
+    <source src="music/birthday.mp3" type="audio/mpeg">
+</audio>
 
-    <button id="musicToggle">
-        🎵 Play Birthday Music
-    </button>
+<button id="musicToggle">🎵 Play Birthday Music</button>
 </div>
     </div>
 
@@ -451,58 +449,33 @@ let celebrationStarted = false;
 // COUNTDOWN BACKGROUND MUSIC PLAY / PAUSE
 // ==========================================
 
-const countdownMusic = document.getElementById("countdownMusic");
+const music = document.getElementById("bgMusic");
 const musicToggle = document.getElementById("musicToggle");
 
-if (countdownMusic && musicToggle) {
+music.volume = 0.5;
 
-    countdownMusic.volume = 0.35;
-
-    musicToggle.type = "button";
-
-    musicToggle.onclick = async function () {
-
-        if (countdownMusic.paused) {
-
-            try {
-
-                await countdownMusic.play();
-
+musicToggle.addEventListener("click", function () {
+    if (music.paused) {
+        music.play()
+            .then(() => {
                 musicToggle.textContent = "⏸ Pause Birthday Music";
-
-            } catch (error) {
-
-                console.log("Countdown music playback error:", error);
-
-                musicToggle.textContent = "🎵 Play Birthday Music";
-
-            }
-
-        } else {
-
-            countdownMusic.pause();
-
-            musicToggle.textContent = "🎵 Play Birthday Music";
-
-        }
-
-    };
-
-
-    // KEEP BUTTON TEXT IN SYNC
-    countdownMusic.onplay = function () {
-
-        musicToggle.textContent = "⏸ Pause Birthday Music";
-
-    };
-
-    countdownMusic.onpause = function () {
-
+            })
+            .catch(error => {
+                console.log("Music error:", error);
+            });
+    } else {
+        music.pause();
         musicToggle.textContent = "🎵 Play Birthday Music";
+    }
+});
 
-    };
+music.addEventListener("pause", function () {
+    musicToggle.textContent = "🎵 Play Birthday Music";
+});
 
-}
+music.addEventListener("play", function () {
+    musicToggle.textContent = "⏸ Pause Birthday Music";
+});
 
 
 // ==========================================
