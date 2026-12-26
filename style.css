@@ -1108,3 +1108,8 @@ body {
     background: #ff9acb;
     border-radius: 10px;
 }
+.card2-content h2 {
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
