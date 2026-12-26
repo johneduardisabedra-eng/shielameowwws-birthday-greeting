@@ -1100,6 +1100,14 @@ body {
     color: white;
     z-index: 10000000000000000;
 }
+.card2-content h2 {
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 10px 15px 0;
+    box-sizing: border-box;
+}
+
 .card2-content h2::-webkit-scrollbar {
     width: 5px;
 }
@@ -1107,9 +1115,4 @@ body {
 .card2-content h2::-webkit-scrollbar-thumb {
     background: #ff9acb;
     border-radius: 10px;
-}
-.card2-content h2 {
-    max-height: 250px;
-    overflow-y: auto;
-    padding-right: 10px;
 }
