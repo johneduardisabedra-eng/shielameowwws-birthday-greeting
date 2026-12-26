@@ -273,22 +273,34 @@ Happy 24th, Shielaaa! 💖
     close.addEventListener('click', function () {
         boxmail.classList.remove('active')
     })
-</script>
-    <!-- Your existing website content -->
+// BACKGROUND MUSIC
+const music = document.getElementById("bgMusic");
+music.volume = 0.5;
 
-    <audio id="bgMusic" autoplay loop>
-        <source src="./music/birthday.mp3" type="audio/mpeg">
-    </audio>
+let mailBox = document.querySelector('.mail');
+let boxmail = document.querySelector('.boxMail');
+var close = document.querySelector('.fa-xmark');
 
-    <script>
-        const music = document.getElementById("bgMusic");
-        music.volume = 0.5;
+mailBox.onclick = function () {
+    mailBox.classList.toggle('active');
+    boxmail.classList.add('active');
 
-        window.addEventListener("load", () => {
-            music.play().catch(error => {
-                console.log("Autoplay blocked:", error);
-            });
-        });
+    // Play birthday music
+    music.play().catch(error => {
+        console.log("Music playback error:", error);
+    });
+
+    // Confetti celebration
+    confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+};
+
+close.addEventListener('click', function () {
+    boxmail.classList.remove('active');
+});
     </script>
 
 </html>
