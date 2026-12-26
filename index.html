@@ -431,18 +431,30 @@ if (closeMail && boxmail && mailBox) {
 // COUNTDOWN TIMER
 // ==========================================
 
-const birthday = new Date("2027-01-13T00:00:00+08:00").getTime();
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = birthday - now;
 
-const countdownScreen = document.getElementById("countdown-screen");
-const birthdayContent = document.getElementById("birthday-content");
+    if (distance <= 0) {
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+        return;
+    }
 
-const days = document.getElementById("days");
-const hours = document.getElementById("hours");
-const minutes = document.getElementById("minutes");
-const seconds = document.getElementById("seconds");
+    document.getElementById("days").innerText =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
 
-let unlocked = sessionStorage.getItem("birthdayUnlocked") === "yes";
-let celebrationStarted = false;
+    document.getElementById("hours").innerText =
+        Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("minutes").innerText =
+        Math.floor((distance / (1000 * 60)) % 60);
+
+    document.getElementById("seconds").innerText =
+        Math.floor((distance / 1000) % 60);
+}
 
 
 // ==========================================
