@@ -1100,3 +1100,11 @@ body {
     color: white;
     z-index: 10000000000000000;
 }
+.card2-content h2::-webkit-scrollbar {
+    width: 5px;
+}
+
+.card2-content h2::-webkit-scrollbar-thumb {
+    background: #ff9acb;
+    border-radius: 10px;
+}
