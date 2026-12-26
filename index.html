@@ -335,25 +335,51 @@ close.addEventListener("click", function () {
 
 
 <script>
-const birthday = new Date();
-birthday.setHours(17, 0, 0, 0);
+
+const birthday = new Date("2027-01-13T00:00:00+08:00").getTime();
+
+let unlocked = sessionStorage.getItem("birthdayUnlocked") === "yes";
+let celebrationStarted = false;
+
+// Countdown music
+const countdownMusic = document.getElementById("countdownMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+if (countdownMusic && musicToggle) {
+    countdownMusic.volume = 0.35;
+
+    musicToggle.addEventListener("click", function () {
+        if (countdownMusic.paused) {
+            countdownMusic.play()
+                .then(() => {
+                    musicToggle.innerText = "⏸ Pause Birthday Music";
+                })
+                .catch(error => console.log(error));
+        } else {
+            countdownMusic.pause();
+            musicToggle.innerText = "🎵 Play Birthday Music";
+        }
+    });
+}
 
 function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = birthday - now;
 
-    // Birthday page is already unlocked
-    if (sessionStorage.getItem("birthdayUnlocked") === "yes") {
+    // Birthday website unlocked
+    if (unlocked) {
         document.getElementById("countdown-screen").style.display = "none";
         document.getElementById("birthday-content").style.display = "block";
         return;
     }
 
-    // Countdown finished
-   if (distance <= 0) {
-    sessionStorage.setItem("birthdayUnlocked", "yes");
+    const now = new Date().getTime();
+    const distance = birthday - now;
 
-    // Countdown celebration confetti
+    // Countdown finished
+    if (distance <= 0 && !celebrationStarted) {
+    celebrationStarted = true;
+
+    countdownMusic.pause();
+
     confetti({
         particleCount: 200,
         spread: 120,
@@ -361,21 +387,29 @@ function updateCountdown() {
         origin: { y: 0.6 }
     });
 
-    setTimeout(function () {
+    setTimeout(() => {
+        confetti({
+            particleCount: 100,
+            spread: 160,
+            origin: { y: 0.5 }
+        });
+    }, 700);
+
+    setTimeout(() => {
+        sessionStorage.setItem("birthdayUnlocked", "yes");
         location.reload();
-    }, 2500);
+    }, 3000);
 
     return;
 }
-
     document.getElementById("days").innerText =
-        Math.floor(distance / (1000 * 60 * 60 * 24));
+        Math.floor(distance / 86400000);
 
     document.getElementById("hours").innerText =
-        Math.floor((distance / (1000 * 60 * 60)) % 24);
+        Math.floor((distance / 3600000) % 24);
 
     document.getElementById("minutes").innerText =
-        Math.floor((distance / (1000 * 60)) % 60);
+        Math.floor((distance / 60000) % 60);
 
     document.getElementById("seconds").innerText =
         Math.floor((distance / 1000) % 60);
@@ -384,26 +418,33 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// COUNTDOWN BACKGROUND MUSIC
 
-const countdownMusic = document.getElementById("countdownMusic");
-const musicToggle = document.getElementById("musicToggle");
 
-countdownMusic.volume = 0.35;
 
-musicToggle.addEventListener("click", function () {
-    if (countdownMusic.paused) {
-        countdownMusic.play();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const countdownMusic = document.getElementById("countdownMusic");
+    const musicToggle = document.getElementById("musicToggle");
 
-        musicToggle.innerHTML = "🔊 Pause Birthday Music";
-    } else {
-        countdownMusic.pause();
+    countdownMusic.volume = 0.35;
 
-        musicToggle.innerHTML = "🎵 Play Birthday Music";
-    }
+    musicToggle.addEventListener("click", function () {
+        if (countdownMusic.paused) {
+            countdownMusic.play()
+                .then(() => {
+                    musicToggle.innerText = "⏸ Pause Birthday Music";
+                })
+                .catch(error => {
+                    console.log("Music playback error:", error);
+                });
+        } else {
+            countdownMusic.pause();
+            musicToggle.innerText = "🎵 Play Birthday Music";
+        }
+    });
 });
 </script>
-
 </body>
 </html>
 
