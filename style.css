@@ -1176,3 +1176,26 @@ body {
 #countdown-screen p {
     font-weight: bold;
 }
+
+/* COUNTDOWN MUSIC BUTTON */
+
+.countdown-music {
+    margin-top: 25px;
+}
+
+#musicToggle {
+    background: #ff8fa3;
+    color: white;
+    border: 3px solid #333;
+    border-radius: 20px;
+    padding: 12px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #333;
+    transition: 0.3s;
+}
+
+#musicToggle:hover {
+    transform: translateY(-3px);
+}
