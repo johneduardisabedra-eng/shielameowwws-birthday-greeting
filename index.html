@@ -552,7 +552,9 @@ const birthday = new Date("January 13, 2027 00:00:00").getTime();
 
                  await countdownMusic.play();
 
-document.getElementById("wrongMusicText").style.display = "block";
+setTimeout(function () {
+    document.getElementById("wrongMusicText").style.display = "block";
+}, 3000);
 
 
                  musicToggle.textContent = "⏸ Pause Birthday Music";
