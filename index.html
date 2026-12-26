@@ -325,7 +325,7 @@ close.addEventListener("click", function () {
 
 <script>
 const birthday = new Date();
-birthday.setHours(16, 50, 0, 0);
+birthday.setHours(16, 55, 0, 0);
 
 function updateCountdown() {
     const now = new Date().getTime();
@@ -339,11 +339,23 @@ function updateCountdown() {
     }
 
     // Countdown finished
-    if (distance <= 0) {
-        sessionStorage.setItem("birthdayUnlocked", "yes");
+   if (distance <= 0) {
+    sessionStorage.setItem("birthdayUnlocked", "yes");
+
+    // Countdown celebration confetti
+    confetti({
+        particleCount: 200,
+        spread: 120,
+        startVelocity: 45,
+        origin: { y: 0.6 }
+    });
+
+    setTimeout(function () {
         location.reload();
-        return;
-    }
+    }, 2500);
+
+    return;
+}
 
     document.getElementById("days").innerText =
         Math.floor(distance / (1000 * 60 * 60 * 24));
