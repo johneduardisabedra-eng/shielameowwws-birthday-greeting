@@ -32,9 +32,13 @@
 
 <!-- COUNTDOWN BACKGROUND MUSIC -->
 <div class="countdown-music">
-   <audio id="bgMusic" loop>
+   
+
+
+<audio id="countdownMusic" loop>
     <source src="music/ben.mp3" type="audio/mpeg">
 </audio>
+
 
 <button id="musicToggle">🎵 Play Birthday Music</button>
 </div>
@@ -203,9 +207,11 @@ sana palagi kang maging masaya, though life is hard, matupad lahat ng mga pinapa
         </div>
     </div>
 
-<audio id="bgMusic" autoplay loop>
+
+<audio id="birthdayMusic" loop>
     <source src="./music/birthday.mp3" type="audio/mpeg">
 </audio>
+
 
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -375,8 +381,7 @@ $(".close").on("click", function () {
 // ORIGINAL BACKGROUND MUSIC + MAIL ANIMATION
 // ==========================================
 
-const music = document.getElementById("bgMusic");
-
+const music = document.getElementById("birthdayMusic");
 const mailBox = document.querySelector(".mail");
 const boxmail = document.querySelector(".boxMail");
 const closeMail = document.querySelector(".fa-xmark");
@@ -431,166 +436,135 @@ if (closeMail && boxmail && mailBox) {
 // COUNTDOWN TIMER
 // ==========================================
 
-function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = birthday - now;
 
-    if (distance <= 0) {
-        document.getElementById("days").innerText = "00";
-        document.getElementById("hours").innerText = "00";
-        document.getElementById("minutes").innerText = "00";
-        document.getElementById("seconds").innerText = "00";
-        return;
-    }
+ // ==========================================
+ // COUNTDOWN TIMER - FIXED
+ // ==========================================
 
-    document.getElementById("days").innerText =
-        Math.floor(distance / (1000 * 60 * 60 * 24));
+ const birthday = new Date("January 13, 2027 00:00:00").getTime();
 
-    document.getElementById("hours").innerText =
-        Math.floor((distance / (1000 * 60 * 60)) % 24);
+ const countdownScreen = document.getElementById("countdown-screen");
+ const birthdayContent = document.getElementById("wrapper");
 
-    document.getElementById("minutes").innerText =
-        Math.floor((distance / (1000 * 60)) % 60);
+ const days = document.getElementById("days");
+ const hours = document.getElementById("hours");
+ const minutes = document.getElementById("minutes");
+ const seconds = document.getElementById("seconds");
 
-    document.getElementById("seconds").innerText =
-        Math.floor((distance / 1000) % 60);
-}
+ const countdownMusic = document.getElementById("countdownMusic");
 
+ let celebrationStarted = false;
 
-// ==========================================
-// COUNTDOWN BACKGROUND MUSIC PLAY / PAUSE
-// ==========================================
+ function updateCountdown() {
 
-const music = document.getElementById("bgMusic");
-const musicToggle = document.getElementById("musicToggle");
+     const now = new Date().getTime();
+     const distance = birthday - now;
 
-music.volume = 0.5;
+     // BIRTHDAY DATE REACHED
+     if (distance <= 0) {
 
-musicToggle.addEventListener("click", async function () {
-    try {
-        if (music.paused) {
-            await music.play();
-            musicToggle.textContent = "⏸ Pause Birthday Music";
-        } else {
-            music.pause();
-            musicToggle.textContent = "🎵 Play Birthday Music";
-        }
-    } catch (error) {
-        console.log("Music error:", error);
-    }
-});
+         if (!celebrationStarted) {
 
+             celebrationStarted = true;
 
-// ==========================================
-// COUNTDOWN FUNCTION
-// ==========================================
+             if (countdownMusic) {
+                 countdownMusic.pause();
+             }
 
-function updateCountdown() {
+             if (countdownScreen) {
+                 countdownScreen.style.display = "none";
+             }
 
-    // BIRTHDAY WEBSITE ALREADY UNLOCKED
-    if (unlocked) {
+             if (birthdayContent) {
+                 birthdayContent.style.display = "block";
+             }
 
-        if (countdownScreen) {
-            countdownScreen.style.display = "none";
-        }
+             // CONFETTI CELEBRATION
+             confetti({
+                 particleCount: 200,
+                 spread: 120,
+                 startVelocity: 45,
+                 origin: { y: 0.6 }
+             });
 
-        if (birthdayContent) {
-            birthdayContent.style.display = "block";
-        }
+             setTimeout(function () {
+                 confetti({
+                     particleCount: 100,
+                     spread: 160,
+                     origin: { y: 0.5 }
+                 });
+             }, 700);
 
-        return;
+         }
 
-    }
+         return;
+     }
 
+     // UPDATE COUNTDOWN NUMBERS
+     days.textContent = Math.floor(distance / 86400000);
 
-    const now = new Date().getTime();
-    const distance = birthday - now;
+     hours.textContent = Math.floor(
+         (distance / 3600000) % 24
+     );
 
+     minutes.textContent = Math.floor(
+         (distance / 60000) % 60
+     );
 
-    // ==========================================
-    // COUNTDOWN FINISHED
-    // CONFETTI FIRST, RELOAD AFTER
-    // ==========================================
+     seconds.textContent = Math.floor(
+         (distance / 1000) % 60
+     );
 
-    if (distance <= 0 && !celebrationStarted) {
+ }
 
-        celebrationStarted = true;
+ // INITIAL DISPLAY
+ if (new Date().getTime() < birthday) {
+     countdownScreen.style.display = "block";
+     birthdayContent.style.display = "none";
+ }
 
+ updateCountdown();
 
-        // STOP COUNTDOWN MUSIC
-        if (countdownMusic) {
-            countdownMusic.pause();
-        }
+ setInterval(updateCountdown, 1000);
 
+ // ==========================================
+ // COUNTDOWN MUSIC PLAY / PAUSE
+ // ==========================================
 
-        // FIRST CONFETTI
-        confetti({
-            particleCount: 200,
-            spread: 120,
-            startVelocity: 45,
-            origin: { y: 0.6 }
-        });
+ const musicToggle = document.getElementById("musicToggle");
 
+ if (countdownMusic && musicToggle) {
 
-        // SECOND CONFETTI
-        setTimeout(function () {
+     countdownMusic.volume = 0.5;
 
-            confetti({
-                particleCount: 100,
-                spread: 160,
-                origin: { y: 0.5 }
-            });
+     musicToggle.addEventListener("click", async function () {
 
-        }, 700);
+         try {
 
+             if (countdownMusic.paused) {
 
-        // RELOAD AFTER CONFETTI
-        setTimeout(function () {
+                 await countdownMusic.play();
 
-            sessionStorage.setItem("birthdayUnlocked", "yes");
+                 musicToggle.textContent = "⏸ Pause Birthday Music";
 
-            location.reload();
+             } else {
 
-        }, 3000);
+                 countdownMusic.pause();
 
+                 musicToggle.textContent = "🎵 Play Birthday Music";
 
-        return;
+             }
 
-    }
+         } catch (error) {
 
+             console.log("Music error:", error);
 
-    // ==========================================
-    // UPDATE COUNTDOWN NUMBERS
-    // ==========================================
+         }
 
-    if (days && hours && minutes && seconds) {
+     });
 
-        days.textContent = Math.floor(distance / 86400000);
+ }
 
-        hours.textContent = Math.floor(
-            (distance / 3600000) % 24
-        );
-
-        minutes.textContent = Math.floor(
-            (distance / 60000) % 60
-        );
-
-        seconds.textContent = Math.floor(
-            (distance / 1000) % 60
-        );
-
-    }
-
-}
-
-
-// ==========================================
-// START COUNTDOWN
-// ==========================================
-
-updateCountdown();
-
-setInterval(updateCountdown, 1000);
 
 </script>
 
