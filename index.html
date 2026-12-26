@@ -322,15 +322,26 @@ close.addEventListener("click", function () {
 <script>
 
 
-const birthday = new Date("2027-01-13T00:00:00+08:00").getTime();
+
+<script>
+const birthday = new Date();
+birthday.setHours(16, 50, 0, 0);
 
 function updateCountdown() {
     const now = new Date().getTime();
     const distance = birthday - now;
 
-    if (distance <= 0) {
+    // Birthday page is already unlocked
+    if (sessionStorage.getItem("birthdayUnlocked") === "yes") {
         document.getElementById("countdown-screen").style.display = "none";
         document.getElementById("birthday-content").style.display = "block";
+        return;
+    }
+
+    // Countdown finished
+    if (distance <= 0) {
+        sessionStorage.setItem("birthdayUnlocked", "yes");
+        location.reload();
         return;
     }
 
@@ -349,6 +360,7 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+</script>
 
 
 </script>
