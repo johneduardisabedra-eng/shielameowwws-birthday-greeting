@@ -209,217 +209,412 @@ sana palagi kang maging masaya, though life is hard, matupad lahat ng mga pinapa
     <source src="./music/birthday.mp3" type="audio/mpeg">
 </audio>
 
+
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
 <script>
-    let datetxt = "JANUARY 13, 2027";
-    let datatxtletter = "You are a very special girl. I always silently thank you for coming into my life. Today, I wish you all the best, lots of health, and lots of joy. Happy birthday to you.💕";
-    let titleLetter = "To you";
-    let charArrDate = datetxt.split('');
-    let charArrDateLetter = datatxtletter.split('');
-    let charArrTitle = titleLetter.split('');
-    let currentIndex = 0;
-    let currentIndexLetter = 0;
-    let currentIndexTitle = 0;
-    let date__of__birth = document.querySelector(".date__of__birth span");
-    let text__letter = document.querySelector(".text__letter p");
+
+// ==========================================
+// ORIGINAL BIRTHDAY DATE AND LETTER ANIMATION
+// ==========================================
+
+let datetxt = "JANUARY 13, 2027";
+
+let datatxtletter = "You are a very special girl. I always silently thank you for coming into my life. Today, I wish you all the best, lots of health, and lots of joy. Happy birthday to you.💕";
+
+let titleLetter = "To you";
+
+let charArrDate = datetxt.split('');
+let charArrDateLetter = datatxtletter.split('');
+let charArrTitle = titleLetter.split('');
+
+let currentIndex = 0;
+let currentIndexLetter = 0;
+let currentIndexTitle = 0;
+
+let date__of__birth = document.querySelector(".date__of__birth span");
+let text__letter = document.querySelector(".text__letter p");
+
+
+// DATE TYPING ANIMATION
+setTimeout(function () {
+
+    timeDatetxt = setInterval(function () {
+
+        if (currentIndex < charArrDate.length) {
+
+            date__of__birth.textContent += charArrDate[currentIndex];
+            currentIndex++;
+
+        } else {
+
+            let i = document.createElement("i");
+            i.className = "fa-solid fa-star";
+
+            document.querySelector(".date__of__birth").prepend(i);
+            document.querySelector(".date__of__birth").appendChild(i.cloneNode(true));
+
+            clearInterval(timeDatetxt);
+
+        }
+
+    }, 100);
+
+}, 12000);
+
+
+// LETTER ANIMATION VARIABLES
+var intervalContent;
+var intervalTitle;
+
+
+// OPEN LETTER BUTTON
+$("#btn__letter").on("click", function () {
+
+    $(".box__letter").slideDown();
+
     setTimeout(function () {
-        timeDatetxt = setInterval(function () {
-            if (currentIndex < charArrDate.length) {
-                date__of__birth.textContent += charArrDate[currentIndex];
-                currentIndex++;
-            }
-            else {
+        $(".letter__border").slideDown();
+    }, 1000);
+
+    // TITLE TYPING
+    setTimeout(function () {
+
+        intervalTitle = setInterval(function () {
+
+            if (currentIndexTitle < charArrTitle.length) {
+
+                document.querySelector(".title__letter").textContent += charArrTitle[currentIndexTitle];
+
                 let i = document.createElement("i");
-                i.className = "fa-solid fa-star"
-                document.querySelector(".date__of__birth").prepend(i)
-                document.querySelector(".date__of__birth").appendChild(i.cloneNode(true))
-                clearInterval(timeDatetxt)
+                i.className = "fa-solid fa-heart";
+
+                document.querySelector(".title__letter").appendChild(i);
+
+                currentIndexTitle++;
+
+            } else {
+
+                clearInterval(intervalTitle);
+
             }
-        }, 100)
-    }, 12000)
 
-    var intervalContent;
-    var intervalTitle;
-    $("#btn__letter").on("click", function () {
-        $(".box__letter").slideDown()
-        setTimeout(function () {
-            $(".letter__border").slideDown();
-        }, 1000)
-        setTimeout(function () {
-            intervalTitle = setInterval(function () {
-                if (currentIndexTitle < charArrTitle.length) {
-                    document.querySelector(".title__letter").textContent += charArrTitle[currentIndexTitle];
-                    let i = document.createElement("i");
-                    i.className = "fa-solid fa-heart"
-                    document.querySelector(".title__letter").appendChild(i)
-                    currentIndexTitle++;
-                }
-                else {
-                    clearInterval(intervalTitle)
-                }
-            }, 100)
-        }, 2000)
-        setTimeout(function () {
-            document.querySelector("#heart__letter").classList.add("animationOp");
-            document.querySelector(".love__img").classList.add("animationOp");
-            document.querySelector("#mewmew").classList.add("animationOp");
-        }, 2800)
-        setTimeout(function () {
-            document.querySelectorAll(".heart").forEach((item) => {
-                item.classList.add("animation")
-            })
-        }, 3500)
-        setTimeout(function () {
-            intervalContent = setInterval(function () {
-                if (currentIndexLetter < charArrDateLetter.length) {
-                    text__letter.textContent += charArrDateLetter[currentIndexLetter];
-                    currentIndexLetter++;
-                }
-                else {
-                    clearInterval(intervalContent)
-                }
-            }, 50)
-        }, 6000)
-    })
-    $(".close").on("click", function () {
-        clearInterval(intervalContent)
-        document.querySelector(".title__letter").textContent = "";
-        text__letter.textContent = "";
-        currentIndexLetter = 0
-        currentIndexTitle = 0
-        document.querySelector("#heart__letter").classList.remove("animationOp");
-        document.querySelector(".love__img").classList.remove("animationOp");
-        document.querySelector("#mewmew").classList.remove("animationOp");
+        }, 100);
+
+    }, 2000);
+
+
+    // HEART AND IMAGE ANIMATION
+    setTimeout(function () {
+
+        document.querySelector("#heart__letter").classList.add("animationOp");
+        document.querySelector(".love__img").classList.add("animationOp");
+        document.querySelector("#mewmew").classList.add("animationOp");
+
+    }, 2800);
+
+
+    // FLOATING HEART ANIMATION
+    setTimeout(function () {
+
         document.querySelectorAll(".heart").forEach((item) => {
-            item.classList.remove("animation")
-        })
-        $(".box__letter").slideUp();
-        $(".letter__border").slideUp();
-    })
+            item.classList.add("animation");
+        });
 
-// BACKGROUND MUSIC
+    }, 3500);
+
+
+    // BIRTHDAY MESSAGE TYPING
+    setTimeout(function () {
+
+        intervalContent = setInterval(function () {
+
+            if (currentIndexLetter < charArrDateLetter.length) {
+
+                text__letter.textContent += charArrDateLetter[currentIndexLetter];
+                currentIndexLetter++;
+
+            } else {
+
+                clearInterval(intervalContent);
+
+            }
+
+        }, 50);
+
+    }, 6000);
+
+});
+
+
+// CLOSE LETTER
+$(".close").on("click", function () {
+
+    clearInterval(intervalContent);
+    clearInterval(intervalTitle);
+
+    document.querySelector(".title__letter").textContent = "";
+    text__letter.textContent = "";
+
+    currentIndexLetter = 0;
+    currentIndexTitle = 0;
+
+    document.querySelector("#heart__letter").classList.remove("animationOp");
+    document.querySelector(".love__img").classList.remove("animationOp");
+    document.querySelector("#mewmew").classList.remove("animationOp");
+
+    document.querySelectorAll(".heart").forEach((item) => {
+        item.classList.remove("animation");
+    });
+
+    $(".box__letter").slideUp();
+    $(".letter__border").slideUp();
+
+});
+
+
+// ==========================================
+// ORIGINAL BACKGROUND MUSIC + MAIL ANIMATION
+// ==========================================
+
 const music = document.getElementById("bgMusic");
-music.volume = 0.5;
 
 const mailBox = document.querySelector(".mail");
 const boxmail = document.querySelector(".boxMail");
-const close = document.querySelector(".fa-xmark");
+const closeMail = document.querySelector(".fa-xmark");
 
-// OPEN MAIL + PLAY MUSIC
-mailBox.addEventListener("click", function () {
-    mailBox.classList.add("active");
-    boxmail.classList.add("active");
+if (music) {
+    music.volume = 0.5;
+}
 
-    // Play birthday music
-    music.play().catch(error => {
-        console.log("Music playback error:", error);
+
+// OPEN MAIL + PLAY ORIGINAL MUSIC
+if (mailBox && boxmail) {
+
+    mailBox.addEventListener("click", function () {
+
+        mailBox.classList.add("active");
+        boxmail.classList.add("active");
+
+        if (music) {
+
+            music.play().catch(error => {
+                console.log("Music playback error:", error);
+            });
+
+        }
+
+        // ORIGINAL CONFETTI
+        confetti({
+            particleCount: 150,
+            spread: 100,
+            origin: { y: 0.6 }
+        });
+
     });
 
-    // Confetti celebration
-    confetti({
-        particleCount: 150,
-        spread: 100,
-        origin: { y: 0.6 }
-    });
-});
+}
+
 
 // CLOSE MAIL
-close.addEventListener("click", function () {
-    boxmail.classList.remove("active");
-    mailBox.classList.remove("active");
-});
-    </script>
+if (closeMail && boxmail && mailBox) {
+
+    closeMail.addEventListener("click", function () {
+
+        boxmail.classList.remove("active");
+        mailBox.classList.remove("active");
+
+    });
+
+}
 
 
-
-
-<script>
+// ==========================================
+// COUNTDOWN TIMER
+// ==========================================
 
 const birthday = new Date("2027-01-13T00:00:00+08:00").getTime();
+
+const countdownScreen = document.getElementById("countdown-screen");
+const birthdayContent = document.getElementById("birthday-content");
+
+const days = document.getElementById("days");
+const hours = document.getElementById("hours");
+const minutes = document.getElementById("minutes");
+const seconds = document.getElementById("seconds");
 
 let unlocked = sessionStorage.getItem("birthdayUnlocked") === "yes";
 let celebrationStarted = false;
 
-// Countdown music
+
+// ==========================================
+// COUNTDOWN BACKGROUND MUSIC PLAY / PAUSE
+// ==========================================
+
 const countdownMusic = document.getElementById("countdownMusic");
 const musicToggle = document.getElementById("musicToggle");
 
 if (countdownMusic && musicToggle) {
+
     countdownMusic.volume = 0.35;
 
-    musicToggle.addEventListener("click", function () {
+    musicToggle.type = "button";
+
+    musicToggle.onclick = async function () {
+
         if (countdownMusic.paused) {
-            countdownMusic.play()
-                .then(() => {
-                    musicToggle.innerText = "⏸ Pause Birthday Music";
-                })
-                .catch(error => console.log(error));
+
+            try {
+
+                await countdownMusic.play();
+
+                musicToggle.textContent = "⏸ Pause Birthday Music";
+
+            } catch (error) {
+
+                console.log("Countdown music playback error:", error);
+
+                musicToggle.textContent = "🎵 Play Birthday Music";
+
+            }
+
         } else {
+
             countdownMusic.pause();
-            musicToggle.innerText = "🎵 Play Birthday Music";
+
+            musicToggle.textContent = "🎵 Play Birthday Music";
+
         }
-    });
+
+    };
+
+
+    // KEEP BUTTON TEXT IN SYNC
+    countdownMusic.onplay = function () {
+
+        musicToggle.textContent = "⏸ Pause Birthday Music";
+
+    };
+
+    countdownMusic.onpause = function () {
+
+        musicToggle.textContent = "🎵 Play Birthday Music";
+
+    };
+
 }
+
+
+// ==========================================
+// COUNTDOWN FUNCTION
+// ==========================================
 
 function updateCountdown() {
 
-    // Birthday website unlocked
+    // BIRTHDAY WEBSITE ALREADY UNLOCKED
     if (unlocked) {
-        document.getElementById("countdown-screen").style.display = "none";
-        document.getElementById("birthday-content").style.display = "block";
+
+        if (countdownScreen) {
+            countdownScreen.style.display = "none";
+        }
+
+        if (birthdayContent) {
+            birthdayContent.style.display = "block";
+        }
+
         return;
+
     }
+
 
     const now = new Date().getTime();
     const distance = birthday - now;
 
-    // Countdown finished
+
+    // ==========================================
+    // COUNTDOWN FINISHED
+    // CONFETTI FIRST, RELOAD AFTER
+    // ==========================================
+
     if (distance <= 0 && !celebrationStarted) {
-    celebrationStarted = true;
 
-    countdownMusic.pause();
+        celebrationStarted = true;
 
-    confetti({
-        particleCount: 200,
-        spread: 120,
-        startVelocity: 45,
-        origin: { y: 0.6 }
-    });
 
-    setTimeout(() => {
+        // STOP COUNTDOWN MUSIC
+        if (countdownMusic) {
+            countdownMusic.pause();
+        }
+
+
+        // FIRST CONFETTI
         confetti({
-            particleCount: 100,
-            spread: 160,
-            origin: { y: 0.5 }
+            particleCount: 200,
+            spread: 120,
+            startVelocity: 45,
+            origin: { y: 0.6 }
         });
-    }, 700);
 
-    setTimeout(() => {
-        sessionStorage.setItem("birthdayUnlocked", "yes");
-        location.reload();
-    }, 3000);
 
-    return;
+        // SECOND CONFETTI
+        setTimeout(function () {
+
+            confetti({
+                particleCount: 100,
+                spread: 160,
+                origin: { y: 0.5 }
+            });
+
+        }, 700);
+
+
+        // RELOAD AFTER CONFETTI
+        setTimeout(function () {
+
+            sessionStorage.setItem("birthdayUnlocked", "yes");
+
+            location.reload();
+
+        }, 3000);
+
+
+        return;
+
+    }
+
+
+    // ==========================================
+    // UPDATE COUNTDOWN NUMBERS
+    // ==========================================
+
+    if (days && hours && minutes && seconds) {
+
+        days.textContent = Math.floor(distance / 86400000);
+
+        hours.textContent = Math.floor(
+            (distance / 3600000) % 24
+        );
+
+        minutes.textContent = Math.floor(
+            (distance / 60000) % 60
+        );
+
+        seconds.textContent = Math.floor(
+            (distance / 1000) % 60
+        );
+
+    }
+
 }
-    document.getElementById("days").innerText =
-        Math.floor(distance / 86400000);
 
-    document.getElementById("hours").innerText =
-        Math.floor((distance / 3600000) % 24);
 
-    document.getElementById("minutes").innerText =
-        Math.floor((distance / 60000) % 60);
-
-    document.getElementById("seconds").innerText =
-        Math.floor((distance / 1000) % 60);
-}
+// ==========================================
+// START COUNTDOWN
+// ==========================================
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
-
-
-
 
 </script>
 
