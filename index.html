@@ -271,5 +271,21 @@ Happy 24th, Shielaaa! 💖
         boxmail.classList.remove('active')
     })
 </script>
+    <!-- Your existing website content -->
+
+    <audio id="bgMusic" autoplay loop>
+        <source src="./music/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.5;
+
+        window.addEventListener("load", () => {
+            music.play().catch(error => {
+                console.log("Autoplay blocked:", error);
+            });
+        });
+    </script>
 
 </html>
