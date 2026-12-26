@@ -37,7 +37,7 @@
 </div>-->
 
 <!-- ORIGINAL BIRTHDAY WEBSITE -->
-<div id="birthday-content" style="display:none;">
+<div id="birthday-content" style="display:block;">
     <div id="wrapper">
         <div class="flag__birthday">
             <img src="./images/1.png" alt="" width="350" class="flag__left">
@@ -378,35 +378,6 @@ close.addEventListener("click", function () {
 }
 </style>
 
-<script>
-const birthday = new Date("2026-12-26T15:20:00+08:00").getTime();
 
-function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = birthday - now;
-
-    if (distance <= 0) {
-        document.getElementById("countdown-screen").style.display = "none";
-        document.getElementById("birthday-content").style.display = "block";
-        return;
-    }
-
-    document.getElementById("days").innerText =
-        Math.floor(distance / (1000 * 60 * 60 * 24));
-
-    document.getElementById("hours").innerText =
-        Math.floor((distance / (1000 * 60 * 60)) % 24);
-
-    document.getElementById("minutes").innerText =
-        Math.floor((distance / (1000 * 60)) % 60);
-
-    document.getElementById("seconds").innerText =
-        Math.floor((distance / 1000) % 60);
-}
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
--->
-</script>
 </body>
 </html>
