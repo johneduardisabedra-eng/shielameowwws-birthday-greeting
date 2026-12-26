@@ -1101,7 +1101,7 @@ body {
     z-index: 10000000000000000;
 }
 .card2-content h2 {
-    max-height: 300px;
+    max-height: 400px;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 0 10px 15px 0;
