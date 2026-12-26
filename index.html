@@ -29,6 +29,17 @@
         <div><span id="hours">00</span><small>Hours</small></div>
         <div><span id="minutes">00</span><small>Minutes</small></div>
         <div><span id="seconds">00</span><small>Seconds</small></div>
+
+<!-- COUNTDOWN BACKGROUND MUSIC -->
+<div class="countdown-music">
+    <audio id="countdownMusic" loop>
+        <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicToggle">
+        🎵 Play Birthday Music
+    </button>
+</div>
     </div>
 
     <p>Come back on January 13, 2027 🤪</p>
@@ -325,7 +336,7 @@ close.addEventListener("click", function () {
 
 <script>
 const birthday = new Date();
-birthday.setHours(16, 55, 0, 0);
+birthday.setHours(17, 0, 0, 0);
 
 function updateCountdown() {
     const now = new Date().getTime();
@@ -372,6 +383,25 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+// COUNTDOWN BACKGROUND MUSIC
+
+const countdownMusic = document.getElementById("countdownMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+countdownMusic.volume = 0.35;
+
+musicToggle.addEventListener("click", function () {
+    if (countdownMusic.paused) {
+        countdownMusic.play();
+
+        musicToggle.innerHTML = "🔊 Pause Birthday Music";
+    } else {
+        countdownMusic.pause();
+
+        musicToggle.innerHTML = "🎵 Play Birthday Music";
+    }
+});
 </script>
 
 </body>
