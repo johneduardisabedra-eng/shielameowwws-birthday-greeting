@@ -262,30 +262,18 @@ Happy 24th, Shielaaa! 💖
         $(".letter__border").slideUp();
     })
 
-
-
-    let mailBox = document.querySelector('.mail')
-    let boxmail = document.querySelector('.boxMail')
-    var close = document.querySelector('.fa-xmark')
-    mailBox.onclick = function () {
-        mailBox.classList.toggle('active')
-        boxmail.classList.add('active')
-    }
-
-    close.addEventListener('click', function () {
-        boxmail.classList.remove('active')
-    })
 // BACKGROUND MUSIC
 const music = document.getElementById("bgMusic");
 music.volume = 0.5;
 
-let mailBox = document.querySelector('.mail');
-let boxmail = document.querySelector('.boxMail');
-var close = document.querySelector('.fa-xmark');
+const mailBox = document.querySelector(".mail");
+const boxmail = document.querySelector(".boxMail");
+const close = document.querySelector(".fa-xmark");
 
-mailBox.onclick = function () {
-    mailBox.classList.toggle('active');
-    boxmail.classList.add('active');
+// OPEN MAIL + PLAY MUSIC
+mailBox.addEventListener("click", function () {
+    mailBox.classList.add("active");
+    boxmail.classList.add("active");
 
     // Play birthday music
     music.play().catch(error => {
@@ -298,10 +286,12 @@ mailBox.onclick = function () {
         spread: 100,
         origin: { y: 0.6 }
     });
-};
+});
 
-close.addEventListener('click', function () {
-    boxmail.classList.remove('active');
+// CLOSE MAIL
+close.addEventListener("click", function () {
+    boxmail.classList.remove("active");
+    mailBox.classList.remove("active");
 });
     </script>
 </body>
