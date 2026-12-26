@@ -454,27 +454,18 @@ const musicToggle = document.getElementById("musicToggle");
 
 music.volume = 0.5;
 
-musicToggle.addEventListener("click", function () {
-    if (music.paused) {
-        music.play()
-            .then(() => {
-                musicToggle.textContent = "⏸ Pause Birthday Music";
-            })
-            .catch(error => {
-                console.log("Music error:", error);
-            });
-    } else {
-        music.pause();
-        musicToggle.textContent = "🎵 Play Birthday Music";
+musicToggle.addEventListener("click", async function () {
+    try {
+        if (music.paused) {
+            await music.play();
+            musicToggle.textContent = "⏸ Pause Birthday Music";
+        } else {
+            music.pause();
+            musicToggle.textContent = "🎵 Play Birthday Music";
+        }
+    } catch (error) {
+        console.log("Music error:", error);
     }
-});
-
-music.addEventListener("pause", function () {
-    musicToggle.textContent = "🎵 Play Birthday Music";
-});
-
-music.addEventListener("play", function () {
-    musicToggle.textContent = "⏸ Pause Birthday Music";
 });
 
 
